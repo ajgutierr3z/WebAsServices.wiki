@@ -109,7 +109,6 @@ Esto leerá ```composer.lock``` (si existe) para instalar las versiones exactas,
 | Error | Causa probable | Solución |
 |-------|----------------|----------|
 |```'composer' no se reconoce como comando interno o externo``` | Composer no está en el PATH o no se instaló con esa opción.| Reinstala Composer y asegura marcar "**Add to system PATH**". Luego reinicia la terminal. |
-|dddd| eee| 111 |
 | ``` 'php' no se reconoce... ``` | PHP no está en el PATH. | Sigue el paso 1 de la instalación |
 | The openssl extension is missing | La extensión openssl no está habilitada en php.ini. | Revisa el paso 2 (habilita extension=openssl). |
 | Failed to decode response: zlib_decode(): data error | Problema de compresión o red. | Ejecuta: ``` bash composer config -g disable-tls true (solo como prueba) o cambia el mirror: composer config -g repo.packagist composer https://packagist.org``` |
