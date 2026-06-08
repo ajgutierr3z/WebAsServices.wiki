@@ -7,6 +7,7 @@ Esta wiki es el centro de documentación del curso **Aplicaciones Web Orientada 
 | Página | ¿Qué encontrarás? |
 |--------|-------------------|
 | [FAQ](FAQ) | Preguntas frecuentes de alumnos |
+| [Composer](Composer) | Instalación y uso de composer con php |
 
 
 ## 🚀 Enlaces rápidos
