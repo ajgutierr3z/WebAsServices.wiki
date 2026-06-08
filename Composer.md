@@ -77,3 +77,83 @@ composer require webonyx/graphql-php
 - Genera el autoloader en vendor/autoload.php.
 
 # Usar la librería en tu código
+
+Al inicio de tu archivo PHP (por ejemplo ```index.php```), escribe:
+``` php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+// Ahora puedes usar cualquier clase de las librerías instaladas
+use GraphQL\GraphQL;
+// ... tu código
+```
+
+# Actualizar todas las librerías
+``` bash
+composer update
+```
+
+# Si clonas un proyecto que ya tiene composer.json
+
+Solo necesitas ejecutar:
+
+``` bash
+composer install
+```
+
+Esto leerá ```composer.lock``` (si existe) para instalar las versiones exactas, o si no, resolverá las dependencias desde ```composer.json```.
+
+# Errores comunes en Windows y cómo solucionarlos
+
+
+| Error | Causa probable | Solución |
+|-------|----------------|----------|
+|```'composer' no se reconoce como comando interno o externo``` | Composer no está en el PATH o no se instaló con esa opción.| Reinstala Composer y asegura marcar "**Add to system PATH**". Luego reinicia la terminal. |
+|dddd| eee| 111 |
+| ``` 'php' no se reconoce... ``` | PHP no está en el PATH. | Sigue el paso 1 de la instalación |
+| The openssl extension is missing | La extensión openssl no está habilitada en php.ini. | Revisa el paso 2 (habilita extension=openssl). |
+| Failed to decode response: zlib_decode(): data error | Problema de compresión o red. | Ejecuta: ``` bash composer config -g disable-tls true (solo como prueba) o cambia el mirror: composer config -g repo.packagist composer https://packagist.org``` |
+| Your requirements could not be resolved to an installable set of packages | Conflicto de versiones (ej. pide PHP 8.1 y tienes 7.4). | Actualiza PHP en XAMPP o busca una versión compatible de la librería. | 
+| Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.1.0" | Versión de PHP demasiado antigua. |  Instala una versión más reciente de PHP en XAMPP (puedes usar el instalador de XAMPP con PHP 8.2+). |
+
+# Consejos adicionales  
+
+## Usar Composer detrás de un proxy (red de la escuela/corporativa)
+
+```bash 
+composer config -g http-proxy http://usuario:contraseña@proxy.ejemplo.com:8080
+composer config -g https-proxy http://usuario:contraseña@proxy.ejemplo.com:8080
+```
+
+Para deshabilitar 
+
+``` bash 
+composer config -g --unset http-proxy
+composer config -g --unset https-proxy
+```
+
+## Acelerar descargas en Latinoamérica
+Cambia el mirror de Packagist a uno más cercano (ej. Aliyun):
+
+```bash 
+composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
+```
+
+## ¿Qué se puede hacer si el ```composer require``` se queda pegado?
+Prueba a aumentar el tiempo de espera:
+
+```bash 
+
+composer config -g process-timeout 2000
+
+```
+
+## Recursos útiles
+> [Documentación oficial de Composer](https://getcomposer.org/doc/)
+
+> [Packagist – repositorio de librerías PHP](https://packagist.org/)
+
+> [webonyx/graphql-php – la librería que usaremos](https://github.com/webonyx/graphql-php)
+
+# ¿Aún con problemas?
+Abre un issue en este repositorio con el error exacto (copia el mensaje completo) y tu versión de Windows y XAMPP. Entre todos lo resolvemos
